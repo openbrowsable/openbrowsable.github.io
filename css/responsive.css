@@ -1,12 +1,14 @@
 /* Smaller windows. Loaded last, so these win. */
 @media (max-width: 960px) {
   .pitch, .two { grid-template-columns: minmax(0, 1fr); }
+  .hero { --air: 28px; }
   .scene { grid-template-columns: minmax(0, 1fr); height: auto; gap: 24px; }
   .term { display: none; height: 190px; flex: none; }
   .term.on { display: flex; }
   .hub { grid-auto-flow: column; align-items: center; gap: 12px; text-align: left; }
   .hub svg { width: 44px; height: 44px; border-radius: 10px; }
   #hub span { max-width: none; }
+  #pause { min-height: 44px; }
   .scene .win { height: 388px; }
   .cols div { min-height: 0; }
   .cols p { padding: 6px 9px; font-size: 13px; }
@@ -32,7 +34,8 @@
 @media (min-width: 961px) {
   /* Beside the button, clear of the chip. */
   .form .ok { margin: -29px 0 0 150px; }
-  .under .pick button:not(#pause) { display: none; }
+  /* Here the agents' own windows do the choosing. */
+  .under { display: none; }
 }
 @media (max-width: 700px) {
   nav a:not(.logo):not(.keep) { display: none; }
