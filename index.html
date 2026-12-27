@@ -190,26 +190,53 @@ Gone: text "0 cards done"</p>
 </div></section>
 </main>
 
-<section class="band hot" id="setup"><div class="in">
-  <h2>Set it up in two steps</h2>
-  <p class="lead">You need Node 20 or newer and Chrome 125 or newer. This is an early version, tested on macOS. Windows and Linux are untested.</p>
-  <p class="soon">Not out yet. These steps work once the extension is in the Chrome Web Store. Until then, <a href="https://github.com/openbrowsable/openbrowsable#working-on-it">run it from the source</a>.</p>
-  <ol class="steps">
-    <li><h3>1. Add it to Chrome</h3><p>Then press “Turn it on” on the page that opens. Do this in each browser profile your agents may use.</p>
-      <a class="btn store" href="https://chromewebstore.google.com/detail/afbpklgllckdeklhmldjpckmjjihmeoa">Add to Chrome</a></li>
-    <li><h3>2. Add it to your agent</h3>
-      <div class="pick" id="which"><button type="button" aria-pressed="true">Claude Code</button><button type="button" aria-pressed="false">Cursor</button><button type="button" aria-pressed="false">VS Code</button><button type="button" aria-pressed="false">Antigravity</button><button type="button" aria-pressed="false">opencode</button></div>
-      <a class="btn store" id="one" hidden></a>
-      <p id="where">Run this in a terminal.</p>
-      <div class="code"><pre id="c2">claude mcp add --scope user openbrowsable -- npx -y openbrowsable@latest mcp</pre><button type="button" data-copy="c2">Copy</button></div></li>
+<section class="band hot" id="setup"><div class="in split">
+  <div class="side">
+    <h2>Set it up in two steps</h2>
+    <p class="lead">You need Node 20 and Chrome 125, or newer. Tested on macOS only so far.</p>
+    <details>
+      <summary>What does it put on my computer?</summary>
+      <p>A small helper in a folder called <code>.openbrowsable</code> in your home folder, and a note in each browser’s settings folder that says where the helper is. That is how the extension finds it. <code>npx openbrowsable uninstall</code> removes both.</p>
+    </details>
+  </div>
+  <ol class="card">
+    <li>
+      <b class="n">1</b>
+      <div>
+        <h3>Add it to Chrome</h3>
+        <p>Press “Turn it on” on the page that opens. Do this in each browser profile your agents may use.</p>
+        <p class="soon"><b>Not out yet.</b> Until it is in the store, <a href="https://github.com/openbrowsable/openbrowsable#working-on-it">run it from the source</a>.</p>
+      </div>
+      <a class="btn" href="https://chromewebstore.google.com/detail/afbpklgllckdeklhmldjpckmjjihmeoa">Add to Chrome</a>
+    </li>
+    <li>
+      <b class="n">2</b>
+      <div class="wide">
+        <h3>Add it to your agent</h3>
+        <div class="seg" id="which"><button type="button" aria-pressed="true">Claude Code</button><button type="button" aria-pressed="false">Cursor</button><button type="button" aria-pressed="false">VS Code</button><button type="button" aria-pressed="false">Antigravity</button><button type="button" aria-pressed="false">opencode</button></div>
+        <a class="btn" id="one" hidden></a>
+        <p id="where">Run this in a terminal.</p>
+        <div class="code"><pre id="c2" class="wrap">claude mcp add --scope user openbrowsable -- npx -y openbrowsable@latest mcp</pre><button type="button" data-copy="c2">Copy</button></div>
+      </div>
+    </li>
+    <li>
+      <b class="n done" aria-hidden="true">✓</b>
+      <div class="wide">
+        <h3>Then just ask</h3>
+        <p class="say">Open my website in Chrome and find out why the login button does nothing.</p>
+      </div>
+    </li>
   </ol>
-  <p class="after">Start your agent and ask it something like “Open localhost:3000 and check that the promo code works in the cart.”</p>
-  <p class="after small">The first time your agent starts OpenBrowsable, it puts a small helper in a folder called <code>.openbrowsable</code> in your home folder, and a note in each browser’s settings folder that says where the helper is. That is how the extension finds it. <code>npx openbrowsable uninstall</code> removes both.</p>
-  <footer>
-    <p>OpenBrowsable runs on your computer, with no server, no account and no open network port. What an agent reads on a page goes to that agent and the model behind it. <a href="privacy.html">Privacy policy</a></p>
-    <p><a href="https://github.com/openbrowsable/openbrowsable">Source on GitHub</a>, Apache-2.0. An independent project. Claude Code, Cursor, VS Code, Antigravity, opencode and Chrome are products of their own makers, who have not endorsed it.</p>
-  </footer>
 </div></section>
+
+<footer><div class="in">
+  <div>
+    <p class="big">Runs on your computer. No server, no account, no open network port.</p>
+    <nav aria-label="More"><a href="https://github.com/openbrowsable/openbrowsable">Source</a><a href="https://www.npmjs.com/package/openbrowsable">npm</a><a href="https://github.com/openbrowsable/openbrowsable/issues">Report a problem</a><a href="privacy.html">Privacy policy</a><a href="https://github.com/openbrowsable/openbrowsable/blob/main/LICENSE">Apache-2.0</a></nav>
+    <p class="tiny">What an agent reads on a page goes to that agent and the model behind it. An independent project: Claude Code, Cursor, VS Code, Antigravity, opencode and Chrome are products of their own makers, who have not endorsed it.</p>
+  </div>
+  <svg class="peek" viewBox="0 0 128 112" aria-hidden="true"><path d="M0 128V22Q0 0 22 0H106Q128 0 128 22V128Z" fill="#aeb4ff"/><path d="M0 40V22Q0 0 22 0H106Q128 0 128 22V40H84Q72 40 72 28V26Q72 16 62 16H26Q16 16 16 26V28Q16 40 4 40Z" fill="#5257a3"/><g id="look" fill="#17171a"><rect x="46" y="58" width="16" height="38" rx="8"/><rect x="78" y="58" width="16" height="38" rx="8"/></g></svg>
+</div></footer>
 
 </body>
 </html>

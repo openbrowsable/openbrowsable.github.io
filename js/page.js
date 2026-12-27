@@ -1,4 +1,4 @@
-// The parts further down that answer to a click: sharing a tab, the question window, the setup steps.
+// The parts further down that answer to you: sharing a tab, the question window, the setup steps, the face at the end.
 {
   const $ = id => document.getElementById(id), all = (s, p = document) => [...p.querySelectorAll(s)];
 
@@ -42,6 +42,7 @@
     const [where, text, label, link] = HOW[i];
     $('where').textContent = where;
     $('c2').textContent = text;
+    $('c2').classList.toggle('wrap', i === 0);
     $('one').hidden = !link;
     if (link) { $('one').textContent = label; $('one').href = link; }
   }; });
@@ -50,4 +51,11 @@
     catch { getSelection().selectAllChildren($(b.dataset.copy)); b.textContent = 'Selected'; }
     setTimeout(() => { b.textContent = 'Copy'; }, 1600);
   }; });
+
+  // The face at the end of the page looks at the mouse.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) addEventListener('pointermove', e => {
+    const r = $('look').ownerSVGElement.getBoundingClientRect(), x = e.clientX - r.x - r.width * .55, y = e.clientY - r.y - r.height * .7;
+    const far = Math.hypot(x, y) || 1, k = Math.min(1, far / 160);
+    $('look').style.transform = `translate(${(x / far * 9 * k).toFixed(1)}px, ${(y / far * 7 * k).toFixed(1)}px)`;
+  });
 }
