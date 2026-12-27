@@ -1,0 +1,53 @@
+// The parts further down that answer to a click: sharing a tab, the question window, the setup steps.
+{
+  const $ = id => document.getElementById(id), all = (s, p = document) => [...p.querySelectorAll(s)];
+
+  // Sharing a tab.
+  let shared = false;
+  $('swap').onclick = () => {
+    shared = !shared;
+    (shared ? $('cgrp') : $('own')).append($('staging'));
+    $('staging').classList.toggle('moved', shared);
+    $('swap').textContent = shared ? 'Drag it back out' : 'Drag “Staging site” into Claude Code';
+    $('csees').textContent = shared ? 'Sees two tabs: Your cart and Staging site.' : 'Sees one tab: Your cart.';
+  };
+
+  // Answering the question.
+  const answer = (text, order, open) => () => {
+    $('said').textContent = '└ ' + text;
+    $('order').textContent = order;
+    $('pop').hidden = !open;
+    $('again').hidden = open;
+    (open ? $('yes') : $('again')).focus({ preventScroll: true });
+  };
+  $('yes').onclick = answer('Clicked button "Place order". Changed: button "Order placed"', 'Order placed', false);
+  $('no').onclick = answer('The user said no to "Place order", so it was not pressed. Do not try another way. Ask them how to go on.', 'Place order', false);
+  $('again').onclick = answer('Waiting for your answer…', 'Place order', true);
+
+  // Setup.
+  const START = { command: 'npx', args: ['-y', 'openbrowsable@latest', 'mcp'] };
+  const show = config => JSON.stringify(config, null, 2).replace(/\[\s+([^\]]+?)\s+\]/g, (_, list) => `[${list.replace(/\s*\n\s*/g, ' ')}]`);
+  const HOW = [
+    ['Run this in a terminal.', 'claude mcp add --scope user openbrowsable -- npx -y openbrowsable@latest mcp'],
+    ['Or add this to mcp.json in the .cursor folder in your home folder.', show({ mcpServers: { openbrowsable: START } }),
+      'Add to Cursor', `cursor://anysphere.cursor-deeplink/mcp/install?name=openbrowsable&config=${encodeURIComponent(btoa(JSON.stringify(START)))}`],
+    ['Or run “MCP: Open User Configuration” and add this.', show({ servers: { openbrowsable: START } }),
+      'Add to VS Code', `vscode:mcp/install?${encodeURIComponent(JSON.stringify({ name: 'openbrowsable', ...START }))}`],
+    ['Add this to Antigravity’s mcp_config.json.', show({ mcpServers: { openbrowsable: START } })],
+    ['Add this to opencode.json.', show({ mcp: { servers: { openbrowsable: { type: 'local', command: [START.command, ...START.args] } } } })],
+  ];
+  const picks = all('#which button');
+  picks.forEach((b, i) => { b.onclick = () => {
+    picks.forEach(x => x.setAttribute('aria-pressed', x === b));
+    const [where, text, label, link] = HOW[i];
+    $('where').textContent = where;
+    $('c2').textContent = text;
+    $('one').hidden = !link;
+    if (link) { $('one').textContent = label; $('one').href = link; }
+  }; });
+  all('[data-copy]').forEach(b => { b.onclick = async () => {
+    try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = 'Copied'; }
+    catch { getSelection().selectAllChildren($(b.dataset.copy)); b.textContent = 'Selected'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+  }; });
+}

@@ -1,0 +1,11 @@
+/* The privacy policy: one column of text. */
+.slim { padding-block: 8px; }
+.slim .icon { border-radius: 9px; box-shadow: 0 0 0 2.5px #fff; }
+.slim .in, article { max-width: 760px; margin-inline: auto; }
+main.band { padding-block: clamp(40px, 7vw, 80px); }
+article h2 { margin-top: 44px; font-size: 25px; line-height: 1.2; }
+article p, article ul { margin-top: 12px; }
+article ul { padding-left: 22px; }
+article li { margin-top: 8px; }
+article .sum { margin-top: 28px; font-size: 21px; font-weight: 600; line-height: 1.45; }
+article code { font: .9em var(--mono); overflow-wrap: anywhere; }

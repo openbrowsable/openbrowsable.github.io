@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenBrowsable</title>
+<meta name="claude:search" content="Product website for OpenBrowsable, a Chrome extension and MCP server that lets coding agents use the browser you already have open. An animated scene shows Claude Code, Antigravity and opencode testing pages in one Chrome window. Minimal white and periwinkle landing page with infographics, a try-it approval window and setup steps.">
+<meta name="description" content="OpenBrowsable lets Claude Code, Antigravity, opencode and any other MCP agent use the Chrome you already have open, so they can check their own work while you watch.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="logo-small.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/scene.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script defer src="js/scene.js"></script>
+<script defer src="js/page.js"></script>
+</head>
+<body>
+
+<header class="band hero"><div class="in">
+  <nav aria-label="Main">
+    <a class="logo" href="#top" id="top"><span class="icon"></span>OpenBrowsable</a>
+    <a href="#why">Why</a><a href="#tabs">Tabs</a><a href="#ask">Approvals</a><a href="#speed">Speed</a><a class="keep" href="#setup">Set it up</a>
+  </nav>
+  <div class="pitch">
+    <h1>Let your coding agent check its own work</h1>
+    <div>
+      <p class="lead">OpenBrowsable lets Claude Code, Antigravity, opencode and any other MCP agent use the Chrome you already have open, while you watch.</p>
+      <div class="acts"><a class="btn" href="#setup">Set it up</a><a class="btn line" href="#why">See what changes</a></div>
+    </div>
+  </div>
+
+  <div class="scene" id="scene">
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+    <div class="terms">
+      <section class="term on" id="t-claude" style="--c:var(--claude)" aria-label="Claude Code">
+        <button type="button" data-a="0"><i></i><i></i><i></i><b>Claude Code, ~/shop</b></button>
+        <div class="log">
+          <p class="u" data-k="0">does the promo code still work in the cart?</p>
+          <p class="t" data-k="1">openbrowsable - batch (MCP)(steps: [type "SAVE20", click "Apply"])</p>
+          <p class="r bad" data-k="2">└ New: "Total $NaN"
+Gone: text "Total $54.00"</p>
+          <p class="s" data-k="3">The total breaks. The code reads rate.percent, but the field is called rate.off.</p>
+          <p class="t" data-k="4">Update(src/cart.js)</p>
+          <p class="del" data-k="4">- total * rate.percent / 100</p>
+          <p class="add" data-k="4">+ total * rate.off / 100</p>
+          <p class="t" data-k="5">openbrowsable - batch (MCP)(steps: [type "SAVE20", click "Apply"])</p>
+          <p class="r good" data-k="6">└ New: "Total $43.20"</p>
+          <p class="s" data-k="7">Fixed, and checked in the browser. SAVE20 takes 20% off.</p>
+        </div>
+      </section>
+      <section class="term" id="t-anti" style="--c:var(--anti)" aria-label="Antigravity">
+        <button type="button" data-a="1"><i></i><i></i><i></i><b>Antigravity, Agent</b></button>
+        <div class="log">
+          <p class="u" data-k="0">Check that people can finish the sign-up form.</p>
+          <p class="t" data-k="1"><small>MCP tool</small> openbrowsable / click  button "Create account"</p>
+          <p class="r bad" data-k="1">button "Create account" is covered by &lt;div&gt; "We use cookies. Got it".</p>
+          <p class="s" data-k="2">The cookie notice sits on top of the button, so nobody can press it.</p>
+          <p class="t" data-k="3"><small>Edited</small> cookie-notice.css</p>
+          <p class="t" data-k="4"><small>MCP tool</small> openbrowsable / click  button "Create account"</p>
+          <p class="r good" data-k="4">New: "Check your inbox"</p>
+          <p class="s" data-k="5">Sign-up works now, with the notice still open.</p>
+        </div>
+      </section>
+      <section class="term" id="t-open" style="--c:var(--open)" aria-label="opencode">
+        <button type="button" data-a="2"><i></i><i></i><i></i><b>opencode, ~/board</b></button>
+        <div class="log">
+          <p class="u" data-k="0">does the counter follow when I drag a card to Done?</p>
+          <p class="t" data-k="1">openbrowsable_drag from="Fix login redirect" to="Done"</p>
+          <p class="r good" data-k="2">New: "1 card done"
+Gone: text "0 cards done"</p>
+          <p class="s" data-k="3">Yes. The card moved and the counter went up by one.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="hub" id="hub"><svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" fill="#aeb4ff"/><path d="M0 0H128V40H84Q72 40 72 28V26Q72 16 62 16H26Q16 16 16 26V28Q16 40 4 40H0Z" fill="#17171a"/><g class="eyes" id="eyes"><rect x="40" y="62" width="16" height="38" rx="8" fill="#17171a"/><rect x="72" y="62" width="16" height="38" rx="8" fill="#17171a"/></g></svg><span>OpenBrowsable, on&nbsp;your computer</span></div>
+
+    <div class="win" id="win">
+      <div class="strip">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="tab own-tab">Inbox</span>
+        <span class="grp on" style="--c:var(--claude)"><b>Claude Code</b><span class="tab">Your cart</span></span>
+        <span class="grp" style="--c:var(--anti)"><b>Antigravity</b><span class="tab">Sign up</span></span>
+        <span class="grp" style="--c:var(--open)"><b>opencode</b><span class="tab">Sprint board</span></span>
+      </div>
+      <div class="bar" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>
+        <span id="url">localhost:3000/cart</span><i class="icon"></i>
+      </div>
+      <div class="view" id="view" style="--c:var(--claude)">
+        <div class="page on" id="p0">
+          <h4>Your cart</h4>
+          <div class="f"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#fde3cf"/><path d="M12 19 18 8h8l5 11z" fill="#e8710a"/><path d="M21 19v12" stroke="#5f3a1c" stroke-width="2"/><path d="M14 32h14" stroke="#5f3a1c" stroke-width="3" stroke-linecap="round"/></svg><span>Desk lamp</span>$48.00</div>
+          <div class="f"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#d8e6fb"/><rect x="9" y="17" width="22" height="13" rx="4" fill="#1a73e8"/><path d="M20 7v14" stroke="#17324f" stroke-width="4" stroke-linecap="round"/></svg><span>Cable clip</span>$6.00</div>
+          <div class="promo"><div class="fake" id="code"></div><div class="go" id="apply">Apply</div></div>
+          <p class="sum" id="total">Total $54.00</p>
+        </div>
+        <div class="page" id="p1">
+          <h4>Create your account</h4>
+          <div class="form">Email<div class="fake">sam@example.com</div>Team name<div class="fake">Harbor</div><div class="go" id="create">Create account</div><span class="ok" id="inbox"></span></div>
+          <div class="cookie" id="cookie"><span>We use cookies.</span><span class="go">Got it</span></div>
+        </div>
+        <div class="page" id="p2">
+          <h4>Sprint board</h4>
+          <div class="cols"><div id="doing"><b>Doing</b><p id="card">Fix login redirect</p><p>Tidy up settings page</p></div><div id="done"><b>Done</b></div></div>
+          <p style="margin-top:12px" id="count">0 cards done</p>
+        </div>
+        <div class="glow"></div><div class="chip">✦&nbsp; <span id="who">Claude Code</span> is working on this with OpenBrowsable</div>
+        <div class="mouse" id="mouse" aria-hidden="true"><svg width="20" height="28" viewBox="0 0 20 28"><path d="M1 1v24.500l6.900-6.600H18z" fill="var(--c)" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+  </div>
+  <div class="under">
+    <p class="note">Illustration with made-up apps. The tool’s answers are real ones from pages like these, shortened.</p>
+    <div class="pick"><button type="button" data-a="0" aria-pressed="true">Claude Code</button><button type="button" data-a="1" aria-pressed="false">Antigravity</button><button type="button" data-a="2" aria-pressed="false">opencode</button><button type="button" id="pause">Pause</button></div>
+  </div>
+</div></header>
+
+<main>
+<section class="band" id="why"><div class="in">
+  <h2>Without a browser, the checking lands on you</h2>
+  <p class="lead">Every round trip has you opening the page, finding the bug and describing it. Give the agent the browser, and it does that part before it says “done”.</p>
+  <div class="track"><h3>Without</h3><ol>
+    <li><svg viewBox="0 0 36 36"><path d="m12 10-8 8 8 8M24 10l8 8-8 8M20 7l-4 22"/></svg><span><small>Agent</small>Writes the change</span></li>
+    <li class="me"><svg viewBox="0 0 36 36"><rect x="3" y="6" width="30" height="24" rx="3"/><path d="M3 13h30M8 9.500h.1M12 9.500h.1"/></svg><span><small>You</small>Open the page</span></li>
+    <li class="me"><svg viewBox="0 0 36 36"><path d="M10 5v22l6-6h9z"/></svg><span><small>You</small>Click through it</span></li>
+    <li class="me"><svg viewBox="0 0 36 36"><circle cx="16" cy="16" r="10"/><path d="m24 24 8 8M16 11v6M16 21h.1"/></svg><span><small>You</small>Find the bug</span></li>
+    <li class="me"><svg viewBox="0 0 36 36"><path d="M4 6h28v18H16l-7 7v-7H4zM10 12h16M10 18h10"/></svg><span><small>You</small>Describe it to the agent</span></li>
+    <li class="loop"><svg viewBox="0 0 36 36"><path d="M30 18a12 12 0 1 1-4-9M27 3v7h-7"/></svg><span><small>Both</small>Start over</span></li>
+  </ol></div>
+  <div class="track"><h3>With OpenBrowsable</h3><ol>
+    <li><svg viewBox="0 0 36 36"><path d="m12 10-8 8 8 8M24 10l8 8-8 8M20 7l-4 22"/></svg><span><small>Agent</small>Writes the change</span></li>
+    <li><svg viewBox="0 0 36 36"><rect x="3" y="6" width="30" height="24" rx="3"/><path d="M3 13h30M8 9.500h.1M12 9.500h.1"/></svg><span><small>Agent</small>Opens the page</span></li>
+    <li><svg viewBox="0 0 36 36"><path d="M10 5v22l6-6h9z"/></svg><span><small>Agent</small>Clicks through it</span></li>
+    <li><svg viewBox="0 0 36 36"><circle cx="16" cy="16" r="10"/><path d="m24 24 8 8M16 11v6M16 21h.1"/></svg><span><small>Agent</small>Finds the bug</span></li>
+    <li><svg viewBox="0 0 36 36"><path d="M31 9a8 8 0 0 1-11 9L9 30a3 3 0 0 1-4-4l12-11a8 8 0 0 1 9-11l-5 5 1 4 4 1z"/></svg><span><small>Agent</small>Fixes it and looks again</span></li>
+    <li class="me"><svg viewBox="0 0 36 36"><path d="m6 19 8 8L30 9"/></svg><span><small>You</small>Review the result</span></li>
+  </ol></div>
+</div></section>
+
+<section class="band" id="tabs" style="background:var(--tint)"><div class="in">
+  <h2>Each agent gets its own tabs, and yours stay yours</h2>
+  <p class="lead">Several agents can work in one Chrome at once, with the logins you already have. Each has a tab group in its own colour and can’t see outside it.</p>
+  <div class="show">
+    <div style="--c:var(--ink)"><p class="strip" id="own"><span class="tab">Bank</span><span class="tab" id="staging">Staging site</span></p><h3>You</h3><p>You see everything. No agent sees these tabs.</p></div>
+    <div style="--c:var(--claude);--b:#b45300"><p class="strip"><span class="grp on" id="cgrp"><b>Claude Code</b><span class="tab">Your cart</span></span></p><h3>Claude Code</h3><p id="csees">Sees one tab: Your cart.</p></div>
+    <div style="--c:var(--anti)"><p class="strip"><span class="grp on"><b>Antigravity</b><span class="tab">Sign up</span><span class="tab">Docs</span></span></p><h3>Antigravity</h3><p>Sees two tabs: Sign up and Docs.</p></div>
+    <div style="--c:var(--open)"><p class="strip"><span class="grp on"><b>opencode</b><span class="tab">Sprint board</span></span></p><h3>opencode</h3><p>Sees one tab: Sprint board.</p></div>
+  </div>
+  <div class="swap"><button type="button" class="solid" id="swap">Drag “Staging site” into Claude Code</button><p>Dragging a tab into a group shares it. Dragging it out takes it back.</p></div>
+</div></section>
+
+<section class="band" id="ask"><div class="in two">
+  <div>
+    <h2>It asks before it buys or sends</h2>
+    <p class="lead">Right before an agent presses something like “Place order” or “Send”, a window shows you the button and the total or the text. A yes counts once. Try it.</p>
+    <table>
+      <tr><td>Open a site, read, click and type</td><td>Goes ahead</td></tr>
+      <tr><td>Run its own code on a page</td><td>Asks once per site</td></tr>
+      <tr><td>Type into a password field</td><td>Asks once per site</td></tr>
+      <tr><td>Buy, send, upload or delete</td><td><span class="now">Asks every time</span></td></tr>
+      <tr><td>Use a site you blocked, or anything under it</td><td>Refused</td></tr>
+    </table>
+    <p class="note">It goes by the words on buttons and in dialogs, so it can miss a purchase behind a button called “Next”. Treat it as a safety net, and block the sites that must stay out of reach.</p>
+  </div>
+  <div class="ask">
+    <div class="win shop">
+      <div class="strip"><span class="grp on" style="--c:var(--claude)"><b>Claude Code</b><span class="tab">Checkout</span></span></div>
+      <div class="bar"><span>shop.example/checkout</span></div>
+      <div class="view"><div class="page on"><h4>Checkout</h4><div class="f"><span>Laptop stand</span>$51.25</div><p class="sum" style="margin:14px 0">Total $51.25</p><div class="go" id="order">Place order</div></div></div>
+    </div>
+    <div class="pop" id="pop">
+      <header><span class="icon"></span>OpenBrowsable</header>
+      <div class="card"><p><span class="agent">Claude Code</span> wants to buy or book something on<strong>shop.example</strong></p><p>It will press <b>Place order</b> (total on the page: $51.25)</p>
+        <div class="row"><button type="button" class="main" id="yes">Yes, this once</button><button type="button" id="no">No</button></div></div>
+    </div>
+    <div class="said" aria-live="polite"><p>● openbrowsable - click (MCP)(target: "Place order")</p><p id="said">└ Waiting for your answer…</p></div>
+    <button type="button" class="solid" id="again" style="margin-top:14px" hidden>Ask me again</button>
+  </div>
+</div></section>
+
+<section class="band" id="speed" style="background:var(--tint)"><div class="in">
+  <h2>About half the time of the Claude in Chrome extension</h2>
+  <p class="lead">Average time per job on 27 public jobs from <a href="https://github.com/agi-inc/REAL">REAL</a>, a set of test copies of well-known sites.</p>
+  <div class="bars">
+    <div>OpenBrowsable<p><i style="--n:.485"></i><b>33.6 s</b></p></div>
+    <div>Claude in Chrome<p><i style="--n:1"></i><b>69.3 s</b></p></div>
+  </div>
+  <p class="note">OpenBrowsable finished 19 of the 27 jobs and Claude in Chrome 16, a gap that could be chance. We ran this ourselves on 27 December 2026, with one model on one Mac, before asking about purchases and the on-page border were added.</p>
+</div></section>
+</main>
+
+<section class="band hot" id="setup"><div class="in">
+  <h2>Set it up in two steps</h2>
+  <p class="lead">You need Node 20 or newer and Chrome 125 or newer. This is an early version, tested on macOS. Windows and Linux are untested.</p>
+  <ol class="steps">
+    <li><h3>1. Add it to Chrome</h3><p>Then press “Turn it on” on the page that opens. Do this in each browser profile your agents may use.</p>
+      <a class="btn store" href="https://chromewebstore.google.com/detail/jijilaebpeaognjcipafgdgndaofjdpp">Add to Chrome</a></li>
+    <li><h3>2. Add it to your agent</h3>
+      <div class="pick" id="which"><button type="button" aria-pressed="true">Claude Code</button><button type="button" aria-pressed="false">Cursor</button><button type="button" aria-pressed="false">VS Code</button><button type="button" aria-pressed="false">Antigravity</button><button type="button" aria-pressed="false">opencode</button></div>
+      <a class="btn store" id="one" hidden></a>
+      <p id="where">Run this in a terminal.</p>
+      <div class="code"><pre id="c2">claude mcp add --scope user openbrowsable -- npx -y openbrowsable@latest mcp</pre><button type="button" data-copy="c2">Copy</button></div></li>
+  </ol>
+  <p class="after">Start your agent and ask it something like “Open localhost:3000 and check that the promo code works in the cart.”</p>
+  <p class="after small">The first time your agent starts OpenBrowsable, it puts a small helper in a folder called <code>.openbrowsable</code> in your home folder, and a note in each browser’s settings folder that says where the helper is. That is how the extension finds it. <code>npx openbrowsable uninstall</code> removes both.</p>
+  <footer>
+    <p>OpenBrowsable runs on your computer, with no server, no account and no open network port. What an agent reads on a page goes to that agent and the model behind it. <a href="privacy.html">Privacy policy</a></p>
+    <p>Apache-2.0. An independent project. Claude Code, Cursor, VS Code, Antigravity, opencode and Chrome are products of their own makers, who have not endorsed it.</p>
+  </footer>
+</div></section>
+
+</body>
+</html>
