@@ -137,6 +137,7 @@ td .now { background: var(--brand); color: #17171a; padding: 4px 10px; border-ra
 .bars div:first-child i { background: var(--brand); }
 
 /* setup */
+.soon { max-width: 60ch; margin-top: 20px; padding: 12px 16px; border-radius: 10px; background: #fff; font-weight: 600; }
 .steps {
   list-style: none;
   padding: 0;

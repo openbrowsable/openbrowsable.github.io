@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>OpenBrowsable</title>
-<meta name="claude:search" content="Product website for OpenBrowsable, a Chrome extension and MCP server that lets coding agents use the browser you already have open. An animated scene shows Claude Code, Antigravity and opencode testing pages in one Chrome window. Minimal white and periwinkle landing page with infographics, a try-it approval window and setup steps.">
 <meta name="description" content="OpenBrowsable lets Claude Code, Antigravity, opencode and any other MCP agent use the Chrome you already have open, so they can check their own work while you watch.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="logo-small.svg">
@@ -195,6 +194,7 @@ Gone: text "0 cards done"</p>
 <section class="band hot" id="setup"><div class="in">
   <h2>Set it up in two steps</h2>
   <p class="lead">You need Node 20 or newer and Chrome 125 or newer. This is an early version, tested on macOS. Windows and Linux are untested.</p>
+  <p class="soon">Not out yet. These steps work once the extension is in the Chrome Web Store. Until then, <a href="https://github.com/openbrowsable/openbrowsable#working-on-it">run it from the source</a>.</p>
   <ol class="steps">
     <li><h3>1. Add it to Chrome</h3><p>Then press “Turn it on” on the page that opens. Do this in each browser profile your agents may use.</p>
       <a class="btn store" href="https://chromewebstore.google.com/detail/jijilaebpeaognjcipafgdgndaofjdpp">Add to Chrome</a></li>
@@ -208,7 +208,7 @@ Gone: text "0 cards done"</p>
   <p class="after small">The first time your agent starts OpenBrowsable, it puts a small helper in a folder called <code>.openbrowsable</code> in your home folder, and a note in each browser’s settings folder that says where the helper is. That is how the extension finds it. <code>npx openbrowsable uninstall</code> removes both.</p>
   <footer>
     <p>OpenBrowsable runs on your computer, with no server, no account and no open network port. What an agent reads on a page goes to that agent and the model behind it. <a href="privacy.html">Privacy policy</a></p>
-    <p>Apache-2.0. An independent project. Claude Code, Cursor, VS Code, Antigravity, opencode and Chrome are products of their own makers, who have not endorsed it.</p>
+    <p><a href="https://github.com/openbrowsable/openbrowsable">Source on GitHub</a>, Apache-2.0. An independent project. Claude Code, Cursor, VS Code, Antigravity, opencode and Chrome are products of their own makers, who have not endorsed it.</p>
   </footer>
 </div></section>
 
