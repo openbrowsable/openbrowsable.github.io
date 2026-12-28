@@ -45,6 +45,7 @@
   .peek { width: 150px; }
   .card li { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; }
   .card .wide { grid-column: 1; }
+  .mini { margin-top: 10px; }
   .card li > .btn { justify-content: center; margin-top: 10px; }
   .scene .own-tab, .scene .grp:not(.on) .tab { display: none; }
   .scene .grp:not(.on) { flex: none; }

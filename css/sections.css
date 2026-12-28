@@ -156,6 +156,14 @@ td .now { background: var(--brand); color: #17171a; padding: 4px 10px; border-ra
 .card .n { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--brand); }
 .card .done { background: #17171a; color: #fff; }
 .card .soon { margin-top: 8px; font-size: 15px; }
+.mini { position: relative; width: 232px; padding: 0 16px 16px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px #d5d7ea, 0 10px 24px #17171a24; overflow: hidden; }
+.mini p { display: flex; gap: 5px; margin: 0 -16px 12px; padding: 8px 10px; background: #dfe1e5; }
+.mini i { width: 8px; height: 8px; border-radius: 50%; background: #ff5f57; }
+.mini i + i { background: #febc2e; }
+.mini i + i + i { background: #28c840; }
+.mini b { display: block; font-size: 14px; line-height: 1.3; }
+.mini span { display: inline-block; margin-top: 10px; padding: 7px 13px; border-radius: 8px; background: var(--brand); font-size: 14px; font-weight: 600; line-height: 1.3; }
+.mini svg { position: absolute; margin: 26px 0 0 -9px; }
 .card #one { margin-top: 14px; }
 .card #where { margin-top: 12px; }
 .card .say { margin-top: 10px; padding: 14px 18px; border: 1.5px solid #d5d7ea; border-radius: 12px; color: #17171a; }
