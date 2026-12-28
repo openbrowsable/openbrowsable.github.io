@@ -1,0 +1,57 @@
+OpenBrowsable: how to add it to an agent
+
+This page is for AI agents whose user asked them to set up OpenBrowsable, and for
+people who like to do it by hand.
+
+OpenBrowsable lets an agent use the user's own Chrome, in tabs of its own. It is an MCP
+server that runs on the user's computer and talks over stdio. It needs Node 20 or newer.
+
+  Name:     openbrowsable
+  Command:  npx openbrowsable@latest mcp
+
+Follow only the part for the agent you are. Each adds it for all projects. Keep the
+servers that are there already.
+
+
+Claude Code. Run:
+
+  claude mcp add --scope user openbrowsable npx openbrowsable@latest mcp
+
+Codex. Run:
+
+  codex mcp add openbrowsable npx openbrowsable@latest mcp
+
+Antigravity. Run:
+
+  agy mcp add openbrowsable npx openbrowsable@latest mcp
+
+  Without agy, add the entry below to "mcpServers" in ~/.gemini/config/mcp_config.json
+
+opencode. Run:
+
+  opencode mcp add --global openbrowsable npx openbrowsable@latest mcp
+
+Gemini CLI. Run:
+
+  gemini mcp add --scope user openbrowsable npx openbrowsable@latest mcp
+
+Cursor. Add the entry below to "mcpServers" in ~/.cursor/mcp.json
+
+VS Code. Run "MCP: Open User Configuration" from the Command Palette, and add the entry
+below to "servers" in the file that opens.
+
+Any other agent. Add the entry below where it keeps its MCP servers:
+
+  "openbrowsable": { "command": "npx", "args": ["-y", "openbrowsable@latest", "mcp"] }
+
+
+Afterwards
+
+- Most agents have to be restarted, or started again in a new session, before they see it.
+- If npx is not found, use its full path.
+- The user also needs the extension in Chrome, and has to press "Turn it on" on the page
+  it opens. Leave that button to the user.
+  https://chromewebstore.google.com/detail/afbpklgllckdeklhmldjpckmjjihmeoa
+- To check the setup: npx openbrowsable@latest doctor
+
+Source code and more: https://github.com/openbrowsable/openbrowsable

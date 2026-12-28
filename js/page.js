@@ -28,7 +28,7 @@
   const START = { command: 'npx', args: ['-y', 'openbrowsable@latest', 'mcp'] };
   const show = config => JSON.stringify(config, null, 2).replace(/\[\s+([^\]]+?)\s+\]/g, (_, list) => `[${list.replace(/\s*\n\s*/g, ' ')}]`);
   const HOW = [
-    ['Run this in a terminal.', 'claude mcp add --scope user openbrowsable -- npx -y openbrowsable@latest mcp'],
+    ['Run this in a terminal.', 'claude mcp add --scope user openbrowsable npx openbrowsable@latest mcp'],
     ['Or add this to mcp.json in the .cursor folder in your home folder.', show({ mcpServers: { openbrowsable: START } }),
       'Add to Cursor', `cursor://anysphere.cursor-deeplink/mcp/install?name=openbrowsable&config=${encodeURIComponent(btoa(JSON.stringify(START)))}`],
     ['Or run “MCP: Open User Configuration” and add this.', show({ servers: { openbrowsable: START } }),
@@ -46,10 +46,10 @@
     $('one').hidden = !link;
     if (link) { $('one').textContent = label; $('one').href = link; }
   }; });
-  all('[data-copy]').forEach(b => { b.onclick = async () => {
+  all('[data-copy]').forEach(b => { const label = b.textContent; b.onclick = async () => {
     try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = 'Copied'; }
     catch { getSelection().selectAllChildren($(b.dataset.copy)); b.textContent = 'Selected'; }
-    setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    setTimeout(() => { b.textContent = label; }, 1600);
   }; });
 
   // The face at the end of the page looks at the mouse.

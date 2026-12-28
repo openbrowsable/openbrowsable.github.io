@@ -221,10 +221,21 @@ Gone: text "0 cards done"</p>
       <b class="n">3</b>
       <div class="wide">
         <h3>Add it to your agent</h3>
+        <p>Paste this into your agent, whichever one you use. It sets itself up.</p>
+        <div class="say"><pre id="prompt">Set up OpenBrowsable for yourself, so that you can use my Chrome. Add it for all my projects, and keep my other MCP servers.
+
+Name: openbrowsable
+Command: npx openbrowsable@latest mcp
+Steps for each agent: https://openbrowsable.github.io/setup.txt
+
+Then tell me how to restart you.</pre><button type="button" class="btn" data-copy="prompt">Copy prompt</button></div>
+        <details class="self">
+        <summary>Or do it yourself</summary>
         <div class="seg" id="which"><button type="button" aria-pressed="true">Claude Code</button><button type="button" aria-pressed="false">Cursor</button><button type="button" aria-pressed="false">VS Code</button><button type="button" aria-pressed="false">Antigravity</button><button type="button" aria-pressed="false">opencode</button></div>
         <a class="btn" id="one" hidden></a>
         <p id="where">Run this in a terminal.</p>
-        <div class="code"><pre id="c2" class="wrap">claude mcp add --scope user openbrowsable -- npx -y openbrowsable@latest mcp</pre><button type="button" data-copy="c2">Copy</button></div>
+        <div class="code"><pre id="c2" class="wrap">claude mcp add --scope user openbrowsable npx openbrowsable@latest mcp</pre><button type="button" data-copy="c2">Copy</button></div>
+        </details>
       </div>
     </li>
     <li>
