@@ -9,6 +9,11 @@ server that runs on the user's computer and talks over stdio. It needs Node 20 o
   Name:     openbrowsable
   Command:  npx openbrowsable@latest mcp
 
+First check where you run. It has to be the computer that the user's Chrome is on. If you
+are in a cloud session, a container or on another computer, this cannot work: add nothing
+there, and tell the user to paste the same message into an agent on their own computer.
+For Claude Code, that is "claude" in a terminal, not Claude on the web.
+
 Follow only the part for the agent you are. Each adds it for all projects. Keep the
 servers that are there already.
 
@@ -79,5 +84,12 @@ It shows a version. Then npx works.
 - "Timed out": the first start downloads OpenBrowsable, and a busy computer can take longer
   than the agent waits. Connect again. Claude Code waits longer with MCP_TIMEOUT=60000.
 - "No browser is connected": Chrome is closed, or the extension is missing.
+
+On Linux
+
+- "node -v" has to show 20 or newer. The Node.js that comes with Ubuntu 24.04 and older is
+  too old. Newer ones: https://nodejs.org
+- Use Google Chrome, not the Chromium from Ubuntu's app store. That one is a snap, which is
+  locked in and cannot start the helper.
 
 Source code and more: https://github.com/openbrowsable/openbrowsable
