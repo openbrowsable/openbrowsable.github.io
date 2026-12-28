@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="logo-small.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="css/base.css?v=0b6c03a5">
+<link rel="stylesheet" href="css/base.css?v=fcedeb18">
 <link rel="stylesheet" href="css/scene.css?v=6018b904">
 <link rel="stylesheet" href="css/sections.css?v=fd1a12da">
 <link rel="stylesheet" href="css/responsive.css?v=46f4622c">
@@ -17,11 +17,14 @@
 </head>
 <body>
 
-<header class="band hero"><div class="in">
+<header class="menu"><div class="in">
   <nav aria-label="Main">
-    <a class="logo" href="#top" id="top"><span class="icon"></span>OpenBrowsable</a>
+    <a class="logo" href="#top"><span class="icon"></span>OpenBrowsable</a>
     <a href="#why">Why</a><a href="#tabs">Tabs</a><a href="#ask">Approvals</a><a href="#speed">Speed</a><a class="keep" href="#setup">Set it up</a>
   </nav>
+</div></header>
+
+<div class="band hero"><div class="in">
   <div class="pitch">
     <h1>Let your coding agent check its own work</h1>
     <div>
@@ -114,7 +117,7 @@ Gone: text "0 cards done"</p>
   <div class="under">
     <div class="pick"><button type="button" data-a="0" aria-pressed="true">Claude Code</button><button type="button" data-a="1" aria-pressed="false">Antigravity</button><button type="button" data-a="2" aria-pressed="false">opencode</button></div>
   </div>
-</div></header>
+</div></div>
 
 <main>
 <section class="band" id="why"><div class="in">
@@ -193,7 +196,7 @@ Gone: text "0 cards done"</p>
 <section class="band hot" id="setup"><div class="in split">
   <div class="side">
     <h2>Set it up in three steps</h2>
-    <p class="lead">You need Node 20 and Chrome 125, or newer. Tested on macOS only so far.</p>
+    <p class="lead">You need Node 20 and Chrome 125, or newer. Tested on macOS, tried on Windows 11.</p>
     <details>
       <summary>What does it put on my computer?</summary>
       <p>A small helper in a folder called <code>.openbrowsable</code> in your home folder, and a note in each browser’s settings folder that says where the helper is. That is how the extension finds it. <code>npx openbrowsable uninstall</code> removes both.</p>

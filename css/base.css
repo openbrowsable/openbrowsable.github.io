@@ -17,7 +17,7 @@
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+html { scroll-behavior: smooth; scroll-padding-top: 62px; }
 body {
   margin: 0;
   background: var(--bg);
@@ -68,12 +68,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pick button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
 /* top */
+/* The menu stays in reach. Its shadow comes once the page is scrolled. */
+.menu { position: sticky; top: 0; z-index: 20; padding-inline: max(5vw, 16px); box-shadow: 0 1px var(--line); }
+.menu:not(.hot) { background: var(--bg); }
+@supports (animation-timeline: scroll()) {
+  .menu { box-shadow: none; animation: lift linear both; animation-timeline: scroll(); animation-range: 0 60px; }
+  @keyframes lift { to { box-shadow: 0 1px var(--line), 0 6px 20px #17171a1a; } }
+}
 nav {
   display: flex;
   align-items: center;
   gap: 8px 28px;
   flex-wrap: wrap;
-  padding-block: 10px;
+  padding-block: 4px;
   font-weight: 600;
   font-size: 16px;
 }

@@ -1,5 +1,4 @@
 /* The privacy policy: one column of text. */
-.slim { padding-block: 8px; }
 .slim .icon { border-radius: 9px; box-shadow: 0 0 0 2.5px #fff; }
 .slim .in, article { max-width: 760px; margin-inline: auto; }
 main.band { padding-block: clamp(40px, 7vw, 80px); }
