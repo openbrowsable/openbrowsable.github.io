@@ -50,6 +50,32 @@ Any other agent. Add the entry below where it keeps its MCP servers:
   "openbrowsable": { "command": "npx", "args": ["-y", "openbrowsable@latest", "mcp"] }
 
 
+Ask the user: use it by default?
+
+Once it is added, ask the user this, and wait for the answer:
+
+  Shall I use OpenBrowsable for browser work by default? I would add one line to my global
+  rules, in <the file>.
+
+Only after a yes, add this line at the end of that file. Leave the rest of the file as it
+is, and add nothing if the line is there already.
+
+  For any work in a browser, use the openbrowsable MCP tools first, unless I or the project ask for something else.
+
+The file:
+
+- Claude Code: ~/.claude/CLAUDE.md
+- Codex: ~/.codex/AGENTS.md, or ~/.codex/AGENTS.override.md if that one exists
+- Antigravity and Gemini CLI: ~/.gemini/GEMINI.md, which both of them read
+- opencode: ~/.config/opencode/AGENTS.md. If it does not exist but ~/.claude/CLAUDE.md does,
+  do not create it: opencode reads the Claude file only as long as it has none of its own.
+  Offer to put the line in ~/.claude/CLAUDE.md, and say that Claude Code reads it too.
+- Cursor, VS Code and any other agent: give the user the line, to put into the rules or
+  instructions that count for all their projects.
+
+To undo it, delete the line. Do that too when OpenBrowsable is removed.
+
+
 Afterwards
 
 - Most agents have to be restarted, or started again in a new session, before they see it.
