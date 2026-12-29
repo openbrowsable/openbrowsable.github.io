@@ -105,8 +105,18 @@ It shows an error. Then npx itself is broken, and OpenBrowsable was never reache
 
 It shows a version. Then npx works.
 
-- "Not found": the agent does not see the same PATH as the terminal. Use the full path of
-  npx as the command. "which npx" prints it, on Windows "where.exe npx".
+- "Not found", or "connection closed" at once: the agent does not see the same PATH as the
+  terminal. This happens with agents that are apps with a window, when Node.js comes from nvm.
+
+  On macOS and Linux, run: which npx
+  Say it prints /some/folder/npx. Then use this entry, with your folder in both places:
+
+  "openbrowsable": { "command": "/some/folder/npx", "args": ["-y", "openbrowsable@latest", "mcp"], "env": { "PATH": "/some/folder:/usr/bin:/bin" } }
+
+  The full path of npx is not enough by itself, since npx has to find node too. With nvm the
+  folder names the version of Node.js, so change it when you remove that version.
+
+  On Windows, use the full path of npx as the command. "where.exe npx" prints it.
 - "Timed out": the first start downloads OpenBrowsable, and a busy computer can take longer
   than the agent waits. Connect again. Claude Code waits longer with MCP_TIMEOUT=60000.
 - "No browser is connected": Chrome is closed, or the extension is missing.
