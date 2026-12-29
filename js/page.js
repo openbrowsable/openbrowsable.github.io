@@ -2,6 +2,25 @@
 {
   const $ = id => document.getElementById(id), all = (s, p = document) => [...p.querySelectorAll(s)];
 
+  // The film. Nothing of it loads until somebody wants to see it.
+  const film = $('film'), parts = all('#parts button');
+  const play = at => {
+    $('play').hidden = true;
+    film.controls = true;
+    film.play().catch(() => {});
+    const jump = () => { film.currentTime = at; };
+    if (at !== undefined) film.readyState ? jump() : film.addEventListener('loadedmetadata', jump, { once: true });
+    film.scrollIntoView({ block: 'nearest' });
+  };
+  film.controls = false;
+  $('play').hidden = false;
+  $('play').onclick = () => { play(); film.focus({ preventScroll: true }); };
+  parts.forEach(b => { b.onclick = () => play(Number(b.dataset.at)); });
+  film.ontimeupdate = () => {
+    const now = parts.findLast(b => film.currentTime >= b.dataset.at - .05);
+    parts.forEach(b => b.setAttribute('aria-current', b === now));
+  };
+
   // Sharing a tab.
   let shared = false;
   $('swap').onclick = () => {

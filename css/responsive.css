@@ -21,6 +21,13 @@
   .track li { min-height: 124px; }
   .pop { right: 8px; }
   .show { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo { grid-template: none / minmax(0, 1fr); }
+  .demo figure { grid-area: auto; }
+}
+@media (max-width: 900px) {
+  header nav a:not(.logo, .btn) { display: none; }
+  header nav { gap: 8px 12px; }
+  header nav .btn { padding-inline: 14px; }
 }
 @media (max-width: 1360px) {
   .scene .own-tab { display: none; }
@@ -38,7 +45,6 @@
   .under { display: none; }
 }
 @media (max-width: 700px) {
-  header nav a:not(.logo):not(.keep) { display: none; }
   footer .in { grid-template-columns: minmax(0, 1fr); }
   footer .in > div { padding-bottom: 8px; }
   footer nav { gap: 0 22px; }
@@ -56,9 +62,19 @@
   .show > div { padding-bottom: 18px; }
   .show .strip { margin-bottom: 14px; }
   .shop { height: 560px; }
+  .film { aspect-ratio: 1; }
+  #play span { height: 50px; margin-bottom: 5%; padding: 0 22px 0 17px; font-size: 16px; }
   .pop { top: 302px; }
   .scene .lights { display: none; }
   .scene .grp:not(.on) > b { font-size: 0; width: 22px; height: 22px; padding: 0; }
+}
+@media (max-width: 380px) {
+  header nav { gap: 8px; }
+  header nav .logo { font-size: 16px; gap: 8px; }
+  header nav .icon { width: 28px; height: 28px; }
+  header nav .btn { font-size: 15px; padding-inline: 11px; }
+  .form .go { font-size: 13px; padding-inline: 10px; }
+  .form .ok { font-size: 13px; margin: -26px 0 0 122px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

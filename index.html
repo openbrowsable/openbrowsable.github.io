@@ -18,19 +18,20 @@
 <link rel="icon" type="image/svg+xml" href="logo-small.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="css/base.css?v=fcedeb18">
+<link rel="stylesheet" href="css/base.css?v=7f14800b">
 <link rel="stylesheet" href="css/scene.css?v=6018b904">
-<link rel="stylesheet" href="css/sections.css?v=fd1a12da">
-<link rel="stylesheet" href="css/responsive.css?v=46f4622c">
+<link rel="stylesheet" href="css/sections.css?v=bccbc34f">
+<link rel="stylesheet" href="css/responsive.css?v=b82a5b53">
 <script defer src="js/scene.js?v=641df8c8"></script>
-<script defer src="js/page.js?v=54497885"></script>
+<script defer src="js/page.js?v=7ea578c2"></script>
 </head>
 <body>
 
 <header class="menu"><div class="in">
   <nav aria-label="Main">
     <a class="logo" href="#top"><span class="icon"></span>OpenBrowsable</a>
-    <a href="#why">Why</a><a href="#tabs">Tabs</a><a href="#ask">Approvals</a><a href="#speed">Speed</a><a class="keep" href="#setup">Set it up</a>
+    <a href="#demo">Demo</a><a href="#why">Why</a><a href="#tabs">Tabs</a><a href="#ask">Approvals</a><a href="#speed">Speed</a><a href="#setup">Set it up</a>
+    <a class="btn" href="https://chromewebstore.google.com/detail/afbpklgllckdeklhmldjpckmjjihmeoa">Add to Chrome</a>
   </nav>
 </div></header>
 
@@ -39,7 +40,7 @@
     <h1>Let your coding agent check its own work</h1>
     <div>
       <p class="lead">OpenBrowsable lets Claude Code, Antigravity, opencode and any other MCP agent use the Chrome you already have open, while you watch.</p>
-      <div class="acts"><a class="btn" href="#setup">Set it up</a><a class="btn line" href="#why">See what changes</a></div>
+      <div class="acts"><a class="btn" href="https://chromewebstore.google.com/detail/afbpklgllckdeklhmldjpckmjjihmeoa">Add to Chrome</a><a class="btn line" href="#setup">Set it up</a></div>
     </div>
   </div>
 
@@ -130,6 +131,30 @@ Gone: text "0 cards done"</p>
 </div></div>
 
 <main>
+<section class="band" id="demo" style="background:var(--tint)"><div class="in demo">
+  <div>
+    <h2>Watch it work in one minute</h2>
+    <p class="lead">An agent checks its own fix, leaves the login to you, and asks before it places an order.</p>
+  </div>
+  <figure>
+    <div class="film">
+      <video id="film" controls playsinline preload="none" poster="film/launch.jpg?v=e6c91065" aria-label="OpenBrowsable in one minute">
+        <source media="(max-width: 700px)" src="film/launch-square.mp4?v=461c926a" type="video/mp4">
+        <source src="film/launch.mp4?v=4c29ce30" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="film/launch.vtt?v=3f220166">
+      </video>
+      <button type="button" id="play" hidden><picture><source media="(max-width: 700px)" srcset="film/launch-square.jpg?v=fa3ceb4c"><img src="film/launch.jpg?v=e6c91065" alt="" loading="lazy"></picture><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12-7.500z"/></svg>Play with sound</span></button>
+    </div>
+  </figure>
+  <ol class="parts" id="parts">
+    <li><button type="button" data-at="16.6"><time>0:17</time>Setting it up</button></li>
+    <li><button type="button" data-at="24"><time>0:24</time>Checking its own fix</button></li>
+    <li><button type="button" data-at="33.2"><time>0:33</time>Leaving the login to you</button></li>
+    <li><button type="button" data-at="38.8"><time>0:39</time>Asking before it orders</button></li>
+    <li><button type="button" data-at="42.5"><time>0:43</time>Three agents at once</button></li>
+  </ol>
+</div></section>
+
 <section class="band" id="why"><div class="in">
   <h2>Without a browser, the checking lands on you</h2>
   <p class="lead">Every round trip has you opening the page, finding the bug and describing it. Give the agent the browser, and it does that part before it says “done”.</p>

@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:04.196
+Your coding agent just fixed a bug, and it says everything works.
+
+00:00:04.295 --> 00:00:06.396
+But it never opened the browser to check.
+
+00:00:07.454 --> 00:00:09.304
+So you end up testing it yourself.
+
+00:00:11.441 --> 00:00:12.891
+Meet OpenBrowsable.
+
+00:00:12.991 --> 00:00:15.466
+It gives your agent the Chrome you already use.
+
+00:00:16.787 --> 00:00:18.587
+Setting it up takes two steps.
+
+00:00:18.724 --> 00:00:22.512
+Add the extension to Chrome, then paste one message to your agent.
+
+00:00:24.206 --> 00:00:29.480
+Now, Claude Code opens the page, tries the fix, and sees that the total is still wrong.
+
+00:00:29.618 --> 00:00:31.980
+So it corrects the code, and checks again.
+
+00:00:33.380 --> 00:00:37.805
+When a site needs a login, it hands that step to you, and carries on when you're done.
+
+00:00:38.919 --> 00:00:41.687
+And before it places an order, it asks you first.
+
+00:00:42.611 --> 00:00:46.833
+You can run Claude Code, Antigravity, and opencode at the same time.
+
+00:00:46.995 --> 00:00:48.883
+Each one works in its own tabs.
+
+00:00:50.146 --> 00:00:51.091
+OpenBrowsable.
+
+00:00:51.166 --> 00:00:53.041
+It's free, and it's open source.
+
+00:00:53.204 --> 00:00:54.491
+Add it to Chrome today.
